@@ -70,44 +70,34 @@ export default function Works() {
     <section id="works">
       {/* ── 1. Градиентная шапка ───────────────────────────────── */}
       <div
-        className="w-full"
+        className="flex w-full flex-col justify-end"
         style={{
-          background: 'linear-gradient(135deg, #FF6B00 0%, #D63A00 55%, #7A1C00 100%)',
+          minHeight: 'clamp(420px, 62vh, 620px)',
+          background:
+            'linear-gradient(180deg, #ffffff 0%, #F8C9A8 18%, #FF6B00 42%, #D63A00 68%, #7A1C00 100%)',
         }}
       >
-        <div className="container py-12 md:py-20">
-          <div style={{ overflow: 'hidden', width: '100%' }}>
-            <h2
-              style={{
-                marginInline: '-0.10em',
-                fontSize: 'clamp(2rem, 7.2vw, 8rem)',
-                lineHeight: 0.9,
-                letterSpacing: '-0.035em',
-                fontWeight: 600,
-                textTransform: 'uppercase',
-                whiteSpace: 'nowrap',
-                color: '#000000',
-              }}
-            >
-              ИЗБРАННЫЕ РАБОТЫ
-            </h2>
-          </div>
-          <p
-            className="num-label mt-6 md:mt-8"
-            style={{ color: 'rgba(0,0,0,0.65)' }}
+        <div className="w-full" style={{ overflow: 'hidden' }}>
+          <h2
+            style={{
+              marginInline: '-0.03em',
+              fontSize: 'clamp(2.5rem, 12.6vw, 15.5rem)',
+              lineHeight: 0.82,
+              letterSpacing: '-0.045em',
+              fontWeight: 600,
+              textTransform: 'uppercase',
+              whiteSpace: 'nowrap',
+              color: '#000000',
+              textAlign: 'center',
+            }}
           >
-            ПАРСИНГ · АВТОМАТИЗАЦИЯ · NEXT.JS
-          </p>
+            ИЗБРАННЫЕ РАБОТЫ
+          </h2>
         </div>
-      </div>
 
-      {/* ── 2. Строка имён проектов ────────────────────────────── */}
-      <div className="bg-white">
-        <div className="container">
-          <div
-            className="flex flex-wrap gap-x-10 gap-y-3 py-5"
-            style={{ borderTop: '1px solid rgba(0,0,0,0.12)' }}
-          >
+        {/* имена проектов — на белой полосе под гигантом */}
+        <div className="w-full bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 md:px-6">
             {anchors.map((a) => (
               <a
                 key={a.href}
@@ -118,7 +108,6 @@ export default function Works() {
               </a>
             ))}
           </div>
-          <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)' }} />
         </div>
       </div>
 
