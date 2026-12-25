@@ -39,13 +39,13 @@ export default function Contact() {
             <p className="num-label" style={{ color: 'rgba(255,255,255,0.7)' }}>(06)</p>
           </div>
 
-          <div className="mt-8 w-full overflow-hidden md:mt-10" style={{ marginInline: '-2vw' }}>
+          <div className="mt-8 w-full overflow-hidden md:mt-10">
             <h2
               style={{
                 display: 'block',
                 width: '100%',
                 textAlign: 'center',
-                fontSize: '25.5vw',
+                fontSize: '20.6vw',
                 lineHeight: 0.8,
                 letterSpacing: '-0.055em',
                 fontWeight: 600,
@@ -72,7 +72,7 @@ export default function Contact() {
         </div>
 
         <div className="mt-16 md:mt-24">
-          <div className="grid grid-cols-1 gap-px lg:grid-cols-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 md:gap-6">
             {contacts.map((item) => (
               <div key={item.label} className="py-6" style={{ borderTop: '1px solid rgba(255,255,255,0.22)' }}>
                 <p className="num-label" style={{ color: 'rgba(255,255,255,0.55)' }}>{item.label}</p>
