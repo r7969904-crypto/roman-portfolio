@@ -94,20 +94,20 @@ export default function Works() {
             ИЗБРАННЫЕ РАБОТЫ
           </h2>
         </div>
+      </div>
 
-        {/* имена проектов — чёрным на белой полосе */}
-        <div className="w-full bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-2 py-3 md:px-3">
-            {anchors.map((a) => (
-              <a
-                key={a.href}
-                href={a.href}
-                className="small uppercase tracking-wider text-black transition-opacity hover:opacity-60"
-              >
-                {a.label}
-              </a>
-            ))}
-          </div>
+      {/* ── 2. Полоса имён проектов — чёрным на белом ───────────── */}
+      <div className="w-full bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-2 py-3 md:px-3">
+          {anchors.map((a) => (
+            <a
+              key={a.href}
+              href={a.href}
+              className="small uppercase tracking-wider text-black transition-opacity hover:opacity-60"
+            >
+              {a.label}
+            </a>
+          ))}
         </div>
       </div>
 
@@ -144,8 +144,8 @@ export default function Works() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex min-w-0 flex-1 items-start gap-3 pr-4">
                       <span
-                        className="mt-1.5 h-6 w-6 shrink-0 rounded-full"
-                        style={{ border: '1px solid rgba(0,0,0,0.2)' }}
+                        className="h-6 w-6 shrink-0 rounded-full"
+                        style={{ border: '1px solid rgba(0,0,0,0.2)', marginTop: '0.22em' }}
                       />
                       <h3 className="h3 uppercase" style={{ color: '#000000' }}>
                         {p.title}
