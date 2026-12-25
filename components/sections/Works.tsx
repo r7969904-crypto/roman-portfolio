@@ -77,7 +77,7 @@ export default function Works() {
             'linear-gradient(180deg, #7A1C00 0%, #C73400 18%, #FF6B00 48%, #FFA76B 74%, #ffffff 96%, #ffffff 100%)',
         }}
       >
-        <div className="w-screen" style={{ overflow: 'hidden' }}>
+        <div style={{ width: '100%', overflow: 'hidden' }}>
           <h2
             style={{
               display: 'block',

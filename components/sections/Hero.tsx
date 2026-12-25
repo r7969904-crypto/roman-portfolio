@@ -41,7 +41,7 @@ export default function Hero() {
         <p className="num-label container mb-4 md:mb-6">01 — INTRODUCTION</p>
 
         {/* титул: гигант, выходит за оба края */}
-        <div className="w-screen" style={{ overflow: 'hidden' }}>
+        <div style={{ width: '100%', overflow: 'hidden' }}>
           <h1
             className="display"
             style={{
