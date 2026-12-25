@@ -36,7 +36,12 @@ export default function Contact() {
           </div>
 
           <div className="mt-10 w-full overflow-hidden md:mt-14">
-            <h2 className="display -mx-[0.05em]">НАПИШИТЕ</h2>
+            <h2
+              className="display"
+              style={{ fontSize: 'clamp(2.5rem, 9vw, 9.5rem)', marginInline: '-0.02em' }}
+            >
+              НАПИШИТЕ
+            </h2>
           </div>
 
           <p
