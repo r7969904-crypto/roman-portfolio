@@ -1,21 +1,24 @@
-const contacts = [
+type ContactItem = {
+  label: string
+  value: string
+  href: string
+}
+
+const contacts: ContactItem[] = [
   {
     label: 'TELEGRAM',
-    value: '@username',
-    // TODO: real telegram
-    href: '#',
+    value: '@RozarioAgro21',
+    href: 'https://t.me/RozarioAgro21',
   },
   {
     label: 'E-MAIL',
-    value: 'mail@example.com',
-    // TODO: real email
-    href: '#',
+    value: '1142195@mail.ru',
+    href: 'mailto:1142195@mail.ru',
   },
   {
     label: 'ТЕЛЕФОН',
-    value: '+7 900 000-00-00',
-    // TODO: real phone
-    href: '#',
+    value: '+7 919 114-21-95',
+    href: 'tel:+79191142195',
   },
 ]
 
@@ -59,14 +62,29 @@ export default function Contact() {
             ))}
           </div>
 
-          <div className="mt-10">
-            {/* TODO: real link */}
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
-              href="#"
+              href="https://t.me/RozarioAgro21"
+              target="_blank"
+              rel="noopener noreferrer"
               className="small inline-flex items-center rounded-full bg-black px-6 py-3 uppercase tracking-widest transition-opacity hover:opacity-80"
               style={{ color: '#ffffff' }}
             >
               Написать в Telegram
+            </a>
+            <a
+              href="mailto:1142195@mail.ru"
+              className="small inline-flex items-center rounded-full px-6 py-3 uppercase tracking-widest transition-opacity hover:opacity-70"
+              style={{ color: '#000000', border: '1px solid rgba(0,0,0,0.35)' }}
+            >
+              Написать на почту
+            </a>
+            <a
+              href="tel:+79191142195"
+              className="small inline-flex items-center rounded-full px-6 py-3 uppercase tracking-widest transition-opacity hover:opacity-70"
+              style={{ color: '#000000', border: '1px solid rgba(0,0,0,0.35)' }}
+            >
+              Позвонить
             </a>
           </div>
 
