@@ -80,7 +80,7 @@ export default function Works() {
         <div className="w-full" style={{ overflow: 'hidden' }}>
           <h2
             style={{
-              fontSize: 'clamp(3rem, 17vw, 21rem)',
+              fontSize: 'clamp(2rem, 8.4vw, 11rem)',
               lineHeight: 0.78,
               letterSpacing: '-0.05em',
               fontWeight: 600,
