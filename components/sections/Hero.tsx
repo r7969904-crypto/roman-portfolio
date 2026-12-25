@@ -9,7 +9,6 @@ const navItems = [
 
 const infoItems = [
   { label: 'ОПЫТ', value: '5 лет' },
-  { label: 'СТАВКА', value: '2 000 ₽/час' },
   { label: 'ИП БРОНСКИХ Р.А.', value: 'ИНН 744800143232' },
 ]
 
@@ -37,7 +36,7 @@ export default function Hero() {
         <Rule className="mt-4" />
       </div>
 
-      <div className="flex flex-1 flex-col justify-center py-10 md:py-16">
+      <div className="flex flex-1 flex-col justify-start pt-6 md:pt-10 pb-10 md:pb-16">
         <p className="num-label container mb-4 md:mb-6">01 — INTRODUCTION</p>
 
         {/* титул: гигант, выходит за оба края */}
@@ -48,7 +47,7 @@ export default function Hero() {
               display: 'block',
               width: '100%',
               textAlign: 'center',
-              fontSize: '10.9vw',
+              fontSize: '11.55vw',
               lineHeight: 0.82,
               letterSpacing: '-0.05em',
               fontWeight: 700,
@@ -69,7 +68,7 @@ export default function Hero() {
 
       <div className="container">
         <Rule />
-        <div className="grid grid-cols-1 md:grid-cols-3">
+        <div className="grid grid-cols-1 md:grid-cols-2">
           {infoItems.map((item, index) => (
             <div
               key={item.label}
