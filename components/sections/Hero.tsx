@@ -41,16 +41,18 @@ export default function Hero() {
         <p className="num-label container mb-4 md:mb-6">01 — INTRODUCTION</p>
 
         {/* титул: гигант, выходит за оба края */}
-        <div className="w-full" style={{ overflow: 'hidden' }}>
+        <div className="w-screen" style={{ overflow: 'hidden' }}>
           <h1
             className="display"
             style={{
-              fontSize: 'clamp(3rem, 14.5vw, 17rem)',
+              display: 'block',
+              width: '100%',
+              textAlign: 'center',
+              fontSize: '10.9vw',
               lineHeight: 0.82,
               letterSpacing: '-0.05em',
               fontWeight: 700,
-              textAlign: 'center',
-              marginInline: '-0.04em',
+              margin: 0,
             }}
           >
             РОМАН БРОНСКИХ

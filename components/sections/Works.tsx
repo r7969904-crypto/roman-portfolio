@@ -77,18 +77,20 @@ export default function Works() {
             'linear-gradient(180deg, #7A1C00 0%, #C73400 18%, #FF6B00 48%, #FFA76B 74%, #ffffff 96%, #ffffff 100%)',
         }}
       >
-        <div className="w-full" style={{ overflow: 'hidden' }}>
+        <div className="w-screen" style={{ overflow: 'hidden' }}>
           <h2
             style={{
-              fontSize: 'clamp(2rem, 10.2vw, 14rem)',
+              display: 'block',
+              width: '100%',
+              textAlign: 'center',
+              fontSize: '10.47vw',
               lineHeight: 0.82,
               letterSpacing: '-0.055em',
               fontWeight: 700,
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',
               color: '#000000',
-              textAlign: 'center',
-              marginInline: '-0.04em',
+              margin: 0,
             }}
           >
             ИЗБРАННЫЕ РАБОТЫ
