@@ -39,14 +39,14 @@ export default function Contact() {
             <p className="num-label" style={{ color: 'rgba(255,255,255,0.7)' }}>(06)</p>
           </div>
 
-          <div className="mt-8 w-full overflow-hidden md:mt-10">
+          <div className="mt-8 w-full md:mt-10">
             <h2
               style={{
                 display: 'block',
                 width: '100%',
                 textAlign: 'center',
-                fontSize: '20.6vw',
-                lineHeight: 0.8,
+                fontSize: '11.3vw',
+                lineHeight: 0.82,
                 letterSpacing: '-0.055em',
                 fontWeight: 600,
                 whiteSpace: 'nowrap',
