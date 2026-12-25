@@ -81,7 +81,7 @@ export default function Works() {
           <h2
             style={{
               fontSize: 'clamp(2rem, 9.6vw, 13rem)',
-              lineHeight: 0.8,
+              lineHeight: 0.62,
               letterSpacing: '-0.05em',
               fontWeight: 600,
               textTransform: 'uppercase',
@@ -89,6 +89,8 @@ export default function Works() {
               color: '#000000',
               textAlign: 'center',
               marginInline: '-0.04em',
+              transform: 'scaleY(1.55)',
+              transformOrigin: 'bottom',
             }}
           >
             ИЗБРАННЫЕ РАБОТЫ
