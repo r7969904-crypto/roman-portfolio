@@ -80,17 +80,15 @@ export default function Works() {
         <div className="w-full" style={{ overflow: 'hidden' }}>
           <h2
             style={{
-              fontSize: 'clamp(2rem, 9.6vw, 13rem)',
-              lineHeight: 0.62,
-              letterSpacing: '-0.05em',
-              fontWeight: 600,
+              fontSize: 'clamp(2rem, 10.2vw, 14rem)',
+              lineHeight: 0.82,
+              letterSpacing: '-0.055em',
+              fontWeight: 700,
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',
               color: '#000000',
               textAlign: 'center',
               marginInline: '-0.04em',
-              transform: 'scaleY(1.55)',
-              transformOrigin: 'bottom',
             }}
           >
             ИЗБРАННЫЕ РАБОТЫ

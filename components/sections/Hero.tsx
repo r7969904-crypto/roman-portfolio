@@ -46,12 +46,11 @@ export default function Hero() {
             className="display"
             style={{
               fontSize: 'clamp(3rem, 14.5vw, 17rem)',
-              lineHeight: 0.64,
-              letterSpacing: '-0.045em',
+              lineHeight: 0.82,
+              letterSpacing: '-0.05em',
+              fontWeight: 700,
               textAlign: 'center',
               marginInline: '-0.04em',
-              transform: 'scaleY(1.5)',
-              transformOrigin: 'bottom',
             }}
           >
             РОМАН БРОНСКИХ
