@@ -103,7 +103,8 @@ export default function Works() {
             <a
               key={a.href}
               href={a.href}
-              className="small uppercase tracking-wider text-black transition-opacity hover:opacity-60"
+              className="small uppercase tracking-wider transition-opacity hover:opacity-60"
+              style={{ color: '#000000' }}
             >
               {a.label}
             </a>
