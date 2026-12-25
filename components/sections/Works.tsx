@@ -72,32 +72,30 @@ export default function Works() {
       <div
         className="flex w-full flex-col justify-end"
         style={{
-          minHeight: 'clamp(420px, 62vh, 620px)',
+          minHeight: 'clamp(340px, 52vh, 540px)',
           background:
-            'linear-gradient(180deg, #ffffff 0%, #F8C9A8 18%, #FF6B00 42%, #D63A00 68%, #7A1C00 100%)',
+            'linear-gradient(180deg, #7A1C00 0%, #D63A00 22%, #FF6B00 52%, #FFA76B 78%, #ffffff 100%)',
         }}
       >
         <div className="w-full" style={{ overflow: 'hidden' }}>
           <h2
             style={{
-              marginInline: '-0.03em',
-              fontSize: 'clamp(2.5rem, 10.2vw, 12.5rem)',
-              lineHeight: 0.82,
-              letterSpacing: '-0.045em',
+              fontSize: 'clamp(3rem, 17vw, 21rem)',
+              lineHeight: 0.78,
+              letterSpacing: '-0.05em',
               fontWeight: 600,
               textTransform: 'uppercase',
               whiteSpace: 'nowrap',
               color: '#000000',
               textAlign: 'center',
+              marginInline: '-0.04em',
             }}
           >
             ИЗБРАННЫЕ РАБОТЫ
           </h2>
-        </div>
 
-        {/* имена проектов — на белой полосе под гигантом */}
-        <div className="w-full bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-3 md:px-6">
+          {/* имена проектов — полосой по краям под гигантом */}
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-1 pb-2">
             {anchors.map((a) => (
               <a
                 key={a.href}
