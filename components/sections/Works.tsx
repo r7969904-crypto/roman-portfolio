@@ -1,131 +1,231 @@
 import Rule from '@/components/ui/Rule'
-import SectionHeading from '@/components/ui/SectionHeading'
 
 type Project = {
+  id: string
   index: string
-  category: string
   title: string
-  stat: string
-  detail: string
   domain: string
   url: string | null
+  category: string
+  result: string
+  description: string
 }
 
 const projects: Project[] = [
   {
-    index: '01',
-    category: 'Сайты · Next.js',
-    title: 'Медиапортал о премиум-недвижимости',
-    stat: '406 SEO-статей на автороте',
-    detail:
-      'WordPress + Yoast SEO, 8 рубрик под премиум-сегмент ЦАО. Контент-конвейер на n8n: сбор данных → AI-генерация → публикация по расписанию → автоперелинковка.',
+    id: 'project-1',
+    index: '(01)',
+    title: 'МЕДИАПОРТАЛ О НЕДВИЖИМОСТИ',
     domain: 'moscowglade.ru',
     url: 'https://moscowglade.ru/',
+    category: 'Сайты · Next.js',
+    result: '406 SEO-статей',
+    description:
+      'Медиапортал об элитной недвижимости Москвы с потоком контента без человека. WordPress + Yoast SEO, 8 рубрик под премиум-сегмент ЦАО. Контент-конвейер на n8n: сбор данных → AI-генерация → публикация по расписанию → автоперелинковка.',
   },
   {
-    index: '02',
-    category: 'Сайты · Next.js',
-    title: 'Конвертер валют: 42 660 страниц',
-    stat: 'Lighthouse 99 десктоп / 83 мобайл',
-    detail:
-      'Programmatic SEO: 42 660 канонических страниц из базы. 680 000+ алиасов через 308-редиректы на Redis. Sitemap вне билда, 6 шардов. Курсы ЦБ через n8n каждые 5–7 минут.',
+    id: 'project-2',
+    index: '(02)',
+    title: 'КОНВЕРТЕР ВАЛЮТ',
     domain: 'rubyl.ru',
     url: 'https://rubyl.ru/',
+    category: 'Programmatic SEO',
+    result: '42 660 страниц · Lighthouse 99',
+    description:
+      '42 660 канонических страниц из базы по шаблонам. 680 000+ алиасов через 308-редиректы на Redis. Sitemap вне билда, 6 шардов. Курсы ЦБ через n8n каждые 5–7 минут. Каталоги банкнот и монет: 194 страны.',
   },
   {
-    index: '03',
-    category: 'Сайты · Сайт-каталог',
-    title: 'PropTech-лендинг с живым демо',
-    stat: '13 секций, карта на 65 000 объектов в iframe',
-    detail:
-      'Тарифы Старт 90 000 / Стандарт 130 000 / Мультифид 180 000 ₽. Блок «кому подходит / не подходит» фильтрует нецелевых до звонка. Гарантия 1 месяц прописана явно.',
-    domain: 'demo',
+    id: 'project-3',
+    index: '(03)',
+    title: 'PROPTECH-ЛЕНДИНГ',
+    domain: 'демо',
     url: null,
+    category: 'Сайт-каталог',
+    result: '13 секций · карта на 65 000 объектов',
+    description:
+      'Коммерческий лендинг под услугу интеграции фидов недвижимости. Живое демо в iframe: интерактивная карта 65 000+ объектов без регистрации. Тарифы 90 000 / 130 000 / 180 000 ₽. Блок «кому подходит / не подходит» фильтрует нецелевых до звонка.',
   },
   {
-    index: '04',
-    category: 'Сайты · Next.js',
-    title: 'Каталог недвижимости: парсинг фидов',
-    stat: '65 000 объектов, синхронизация без человека',
-    detail:
-      'Парсер XML-фидов застройщиков с нормализацией полей. Интерактивная карта с кластеризацией, не виснет на мобильных. AI-генерация описаний из данных фида.',
+    id: 'project-4',
+    index: '(04)',
+    title: 'КАТАЛОГ НЕДВИЖИМОСТИ',
     domain: 'moscowavenue.ru',
     url: 'https://moscowavenue.ru/',
+    category: 'Сайты · Next.js',
+    result: '65 000 объектов · автосинхронизация',
+    description:
+      'Парсер XML-фидов застройщиков с нормализацией полей. Автосинхронизация по расписанию: новые подтягиваются, проданные скрываются. Интерактивная карта с кластеризацией, не виснет на мобильных. AI-генерация описаний из данных фида.',
   },
+]
+
+const anchors = [
+  { label: 'МЕДИАПОРТАЛ', href: '#project-1' },
+  { label: 'КОНВЕРТЕР ВАЛЮТ', href: '#project-2' },
+  { label: 'PROPTECH', href: '#project-3' },
+  { label: 'КАТАЛОГ НЕДВИЖИМОСТИ', href: '#project-4' },
 ]
 
 export default function Works() {
   return (
-    <section id="works" className="bg-bg py-20 text-fg md:py-28">
-      <div className="container">
-        <Rule />
-        <SectionHeading
-          label="РАБОТЫ"
-          title={<span className="num-label">(04)</span>}
-          className="flex items-center justify-between py-4 md:py-5"
-        />
+    <section id="works">
+      {/* ── 1. Градиентная шапка ───────────────────────────────── */}
+      <div
+        className="w-full"
+        style={{
+          background: 'linear-gradient(135deg, #FF6B00 0%, #D63A00 55%, #7A1C00 100%)',
+        }}
+      >
+        <div className="container py-12 md:py-20">
+          <div style={{ overflow: 'hidden', width: '100%' }}>
+            <h2
+              style={{
+                marginInline: '-0.10em',
+                fontSize: 'clamp(2.5rem, 10.5vw, 11rem)',
+                lineHeight: 0.9,
+                letterSpacing: '-0.035em',
+                fontWeight: 600,
+                textTransform: 'uppercase',
+                whiteSpace: 'nowrap',
+                color: '#000000',
+              }}
+            >
+              ИЗБРАННЫЕ РАБОТЫ
+            </h2>
+          </div>
+          <p
+            className="num-label mt-6 md:mt-8"
+            style={{ color: 'rgba(0,0,0,0.65)' }}
+          >
+            ПАРСИНГ · АВТОМАТИЗАЦИЯ · NEXT.JS
+          </p>
+        </div>
+      </div>
 
-        {projects.map((project) => {
-          const title = (
-            <>
-              {project.url ? (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener"
-                  className="transition-colors group-hover:text-fg"
+      {/* ── 2. Строка имён проектов ────────────────────────────── */}
+      <div className="bg-white">
+        <div className="container">
+          <div
+            className="flex flex-wrap gap-x-10 gap-y-3 py-5"
+            style={{ borderTop: '1px solid rgba(0,0,0,0.12)' }}
+          >
+            {anchors.map((a) => (
+              <a
+                key={a.href}
+                href={a.href}
+                className="small uppercase tracking-wider text-black transition-opacity hover:opacity-60"
+              >
+                {a.label}
+              </a>
+            ))}
+          </div>
+          <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)' }} />
+        </div>
+      </div>
+
+      {/* ── 3. Четыре блока проектов ───────────────────────────── */}
+      <div className="bg-white">
+        <div className="container">
+          {projects.map((p) => (
+            <article
+              key={p.id}
+              id={p.id}
+              style={{ borderTop: '1px solid rgba(0,0,0,0.12)' }}
+              className="scroll-mt-24 py-10 md:py-16"
+            >
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.15fr_0.85fr] md:gap-12">
+                {/* картинка слева */}
+                <div
+                  className="flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden rounded-lg"
+                  style={{ background: '#F5F5F5' }}
                 >
-                  {project.title}
-                </a>
-              ) : (
-                project.title
-              )}
-            </>
-          )
-
-          return (
-            <article key={project.index} className="group">
-              <Rule />
-              <div className="grid grid-cols-1 gap-x-8 gap-y-5 py-8 md:grid-cols-2 md:py-10 lg:grid-cols-12">
-                <div className="flex items-baseline gap-3 lg:col-span-3 lg:flex-col lg:items-start lg:gap-2">
-                  <span className="accent-serif text-2xl leading-none text-muted-2 md:text-3xl">
-                    ({project.index})
+                  {/* TODO: replace with real screenshot */}
+                  <span
+                    className="accent-serif"
+                    style={{ fontSize: 'clamp(1.5rem,3vw,2.5rem)', color: '#000000' }}
+                  >
+                    {p.domain}
                   </span>
-                  <span className="num-label">{project.category}</span>
-                </div>
-
-                <div className="md:col-span-1 lg:col-span-6">
-                  <h3 className="h2 text-fg/80 transition-colors group-hover:text-fg">
-                    {title}
-                  </h3>
-                  <p className="body mt-4 max-w-[60ch] text-muted">
-                    {project.detail}
-                  </p>
-                </div>
-
-                <div className="md:col-span-2 lg:col-span-3 lg:text-right">
-                  <p className="small text-muted transition-colors group-hover:text-muted-2">
-                    {project.stat}
-                  </p>
-                </div>
-              </div>
-
-              {/* TODO: replace with real screenshot */}
-              <div className="project-media mb-8 md:mb-12">
-                <div className="flex flex-col items-center gap-3 px-6 text-center">
-                  <span className="accent-serif text-2xl leading-none md:text-4xl">
-                    {project.domain}
-                  </span>
-                  <span className="small text-muted">
+                  <span className="small mt-2" style={{ color: '#6b6b6b' }}>
                     скриншот — заглушка
                   </span>
                 </div>
+
+                {/* текст справа */}
+                <div className="flex flex-col gap-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex min-w-0 flex-1 items-start gap-3 pr-4">
+                      <span
+                        className="mt-1.5 h-6 w-6 shrink-0 rounded-full"
+                        style={{ border: '1px solid rgba(0,0,0,0.2)' }}
+                      />
+                      <h3 className="h3 uppercase" style={{ color: '#000000' }}>
+                        {p.title}
+                      </h3>
+                    </div>
+                    <span
+                      className="accent-serif shrink-0"
+                      style={{ fontSize: 'clamp(1.5rem,2.5vw,2rem)', color: '#6b6b6b' }}
+                    >
+                      {p.index}
+                    </span>
+                  </div>
+
+                  <p className="body" style={{ color: '#6b6b6b' }}>
+                    {p.description}
+                  </p>
+
+                  <div className="grid grid-cols-3 gap-4">
+                    <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)', paddingTop: 12 }}>
+                      <div className="num-label" style={{ color: '#969696' }}>САЙТ</div>
+                      <div className="small mt-1" style={{ color: '#000000' }}>{p.domain}</div>
+                    </div>
+                    <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)', paddingTop: 12 }}>
+                      <div className="num-label" style={{ color: '#969696' }}>НИША</div>
+                      <div className="small mt-1" style={{ color: '#000000' }}>{p.category}</div>
+                    </div>
+                    <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)', paddingTop: 12 }}>
+                      <div className="num-label" style={{ color: '#969696' }}>РЕЗУЛЬТАТ</div>
+                      <div className="small mt-1" style={{ color: '#000000' }}>{p.result}</div>
+                    </div>
+                  </div>
+
+                  {p.url ? (
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="small uppercase tracking-wider text-black underline-offset-4 hover:underline"
+                    >
+                      VIEW PROJECT →
+                    </a>
+                  ) : (
+                    <span className="small uppercase tracking-wider" style={{ color: '#b8b8b8' }}>
+                      СКОРО
+                    </span>
+                  )}
+                </div>
               </div>
             </article>
-          )
-        })}
+          ))}
+          <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)' }} />
+        </div>
+      </div>
 
-        <Rule />
+      {/* ── 4. Мозаика превью ──────────────────────────────────── */}
+      <div className="bg-white pb-16 md:pb-24">
+        <div className="container">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <div
+                key={i}
+                className="flex aspect-[4/3] items-center justify-center rounded-lg"
+                style={{ background: '#F5F5F5' }}
+              >
+                <span className="small" style={{ color: '#969696' }}>превью</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )
