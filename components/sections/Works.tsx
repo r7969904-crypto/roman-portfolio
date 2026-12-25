@@ -72,16 +72,16 @@ export default function Works() {
       <div
         className="flex w-full flex-col justify-end"
         style={{
-          minHeight: 'clamp(340px, 52vh, 540px)',
+          minHeight: '100vh',
           background:
-            'linear-gradient(180deg, #7A1C00 0%, #D63A00 22%, #FF6B00 52%, #FFA76B 78%, #ffffff 100%)',
+            'linear-gradient(180deg, #7A1C00 0%, #C73400 18%, #FF6B00 48%, #FFA76B 74%, #ffffff 96%, #ffffff 100%)',
         }}
       >
         <div className="w-full" style={{ overflow: 'hidden' }}>
           <h2
             style={{
               fontSize: 'clamp(2rem, 9.6vw, 13rem)',
-              lineHeight: 0.78,
+              lineHeight: 0.8,
               letterSpacing: '-0.05em',
               fontWeight: 600,
               textTransform: 'uppercase',
@@ -93,9 +93,11 @@ export default function Works() {
           >
             ИЗБРАННЫЕ РАБОТЫ
           </h2>
+        </div>
 
-          {/* имена проектов — полосой по краям под гигантом */}
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-1 pb-2">
+        {/* имена проектов — чёрным на белой полосе */}
+        <div className="w-full bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-2 py-3 md:px-3">
             {anchors.map((a) => (
               <a
                 key={a.href}
