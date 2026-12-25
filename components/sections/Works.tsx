@@ -80,7 +80,7 @@ export default function Works() {
             <h2
               style={{
                 marginInline: '-0.10em',
-                fontSize: 'clamp(2.5rem, 10.5vw, 11rem)',
+                fontSize: 'clamp(2rem, 7.2vw, 8rem)',
                 lineHeight: 0.9,
                 letterSpacing: '-0.035em',
                 fontWeight: 600,
