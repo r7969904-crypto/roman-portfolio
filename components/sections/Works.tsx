@@ -50,8 +50,8 @@ const projects: Project[] = [
     result: '13 секций · карта на 65 000 объектов',
     description:
       'Коммерческий лендинг под услугу интеграции фидов недвижимости. Живое демо в iframe: интерактивная карта 65 000+ объектов без регистрации. Тарифы 90 000 / 130 000 / 180 000 ₽. Блок «кому подходит / не подходит» фильтрует нецелевых до звонка.',
-    image: null,
-    imageNote: 'демо по запросу',
+    image: '/projects/domflow.webp',
+    imageNote: null,
   },
   {
     id: 'project-4',
@@ -93,7 +93,7 @@ export default function Works() {
               display: 'block',
               width: '100%',
               textAlign: 'center',
-              fontSize: '10.47vw',
+              fontSize: '9.2vw',
               lineHeight: 0.82,
               letterSpacing: '-0.055em',
               fontWeight: 700,
