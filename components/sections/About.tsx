@@ -59,16 +59,25 @@ export default function About() {
             </div>
           </div>
 
-          <div className="lg:-rotate-2">
-            {/* TODO: replace with real photo */}
-            <div className="flex aspect-[4/5] flex-col items-center justify-center gap-3 border border-rule bg-linear-to-br from-surface/10 to-transparent px-6 text-center">
-              <span className="accent-serif text-4xl leading-none text-muted-2 md:text-5xl">
-                фото
-              </span>
-              <span className="small text-muted">
-                заглушка — нужно фото
-              </span>
-            </div>
+          <div>
+            <figure className="relative overflow-hidden border border-rule">
+              <picture>
+                <source srcSet="/roman-photo.webp" type="image/webp" />
+                <img
+                  src="/roman-photo.jpg"
+                  alt="Роман Бронских — разработчик: парсинг, автоматизация, сайты"
+                  width={720}
+                  height={1280}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ display: 'block', width: '100%', height: 'auto' }}
+                />
+              </picture>
+            </figure>
+            <figcaption className="num-label mt-3 flex items-center justify-between">
+              <span>РОМАН БРОНСКИХ</span>
+              <span>ЧЕЛЯБИНСК</span>
+            </figcaption>
           </div>
         </div>
       </div>
