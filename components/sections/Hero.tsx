@@ -46,7 +46,7 @@ export default function Hero() {
 
       {/* ── Навбар ──────────────────────────────────────────────── */}
       <header className="relative z-10">
-        <div className="mx-auto w-full max-w-[1425px] px-4 pt-4">
+        <div className="mx-auto w-full max-w-[1425px] px-4 pt-5 pb-3">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
             <p className="small uppercase tracking-[0.12em] text-white/90">РОМАН БРОНСКИХ</p>
             <nav aria-label="Основная навигация">
