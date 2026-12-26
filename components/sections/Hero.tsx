@@ -28,21 +28,16 @@ export default function Hero() {
       </video>
       <div className="hero-veil" aria-hidden="true" />
 
-      {/* ── Вертикальные направляющие ───────────────────────────── */}
-      <div
-        className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1425px] sm:block"
-        aria-hidden="true"
-      >
-        <div className="grid h-full grid-cols-6">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} style={{ borderLeft: '1px solid rgba(255,255,255,0.06)' }} />
-          ))}
+      {/* ── Левая колонка: DIGITAL на всю высоту ────────────────── */}
+      <div className="hero-rail pointer-events-none absolute left-0 top-0 z-10 h-full" aria-hidden="true">
+        <div className="hero-rail-inner">
+          <span className="hero-rail-text">DIGITAL</span>
         </div>
       </div>
 
       {/* ── Навбар ──────────────────────────────────────────────── */}
       <header className="relative z-10">
-        <div className="mx-auto w-full max-w-[1425px] px-4 pt-5 pb-3">
+        <div className="mx-auto w-full max-w-[1425px] pl-[4.6rem] pr-4 pt-5 pb-3">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
             <p className="small uppercase tracking-[0.12em] text-white/90">РОМАН БРОНСКИХ</p>
             <nav aria-label="Основная навигация">
@@ -63,29 +58,29 @@ export default function Hero() {
         </div>
       </header>
 
-      {/* ── Гигантский заголовок ────────────────────────────────── */}
+      {/* ── Гигантское имя латиницей, Wide Latin ────────────────── */}
       <div className="relative z-10 w-full" style={{ width: '100%', overflow: 'hidden' }}>
         <h1
-          className="display"
           style={{
             display: 'block',
             width: '100%',
             textAlign: 'center',
-            fontSize: '11.55vw',
-            lineHeight: 0.8,
-            letterSpacing: '-0.05em',
-            fontWeight: 700,
+            fontFamily: "'Wide Latin', Georgia, 'Times New Roman', serif",
+            fontSize: '7.9vw',
+            lineHeight: 0.92,
+            letterSpacing: '-0.015em',
+            fontWeight: 400,
             margin: 0,
             color: '#ffffff',
           }}
         >
-          РОМАН БРОНСКИХ
+          ROMAN BRONSKIKH
         </h1>
       </div>
 
       {/* ── Низ: подпись поверх градиента ───────────────────────── */}
       <div className="relative z-10 mt-auto">
-        <div className="mx-auto w-full max-w-[1425px] px-4 pb-10">
+        <div className="mx-auto w-full max-w-[1425px] pl-[4.6rem] pr-4 pb-10">
           <p
             className="max-w-[30ch] text-[clamp(1rem,1.55vw,1.7rem)] leading-[1.15] tracking-[-0.02em]"
             style={{ color: '#ffffff' }}

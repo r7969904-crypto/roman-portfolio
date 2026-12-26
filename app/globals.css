@@ -137,6 +137,14 @@ a {
   color: var(--muted);
 }
 
+@font-face {
+  font-family: 'Wide Latin';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/WideLatin.woff') format('woff');
+}
+
 /* ── Живой фон hero: видео-луп ── */
 .hero-video {
   position: absolute;
@@ -147,6 +155,35 @@ a {
   object-position: center 55%;
   filter: saturate(1.1) contrast(1.02) brightness(0.9) blur(1.2px);
   pointer-events: none;
+}
+
+/* ── Левая вертикальная рейка с DIGITAL ── */
+.hero-rail {
+  width: 4.6rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(5, 5, 5, 0.34);
+  backdrop-filter: blur(2px);
+}
+
+.hero-rail-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  padding: 1.5rem 0;
+}
+
+.hero-rail-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Wide Latin', Georgia, serif;
+  font-size: clamp(1.1rem, 2.1vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: 0.34em;
+  white-space: nowrap;
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(255, 120, 40, 0.55);
 }
 
 /* плёнка поверх — держит контраст текста */
