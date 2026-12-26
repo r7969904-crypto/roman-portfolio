@@ -9,6 +9,8 @@ type Project = {
   category: string
   result: string
   description: string
+  image: string | null
+  imageNote: string | null
 }
 
 const projects: Project[] = [
@@ -22,6 +24,8 @@ const projects: Project[] = [
     result: '406 SEO-статей',
     description:
       'Медиапортал об элитной недвижимости Москвы с потоком контента без человека. WordPress + Yoast SEO, 8 рубрик под премиум-сегмент ЦАО. Контент-конвейер на n8n: сбор данных → AI-генерация → публикация по расписанию → автоперелинковка.',
+    image: '/projects/glade.webp',
+    imageNote: null,
   },
   {
     id: 'project-2',
@@ -33,6 +37,8 @@ const projects: Project[] = [
     result: '42 660 страниц · Lighthouse 99',
     description:
       '42 660 канонических страниц из базы по шаблонам. 680 000+ алиасов через 308-редиректы на Redis. Sitemap вне билда, 6 шардов. Курсы ЦБ через n8n каждые 5–7 минут. Каталоги банкнот и монет: 194 страны.',
+    image: '/projects/rubyl.webp',
+    imageNote: null,
   },
   {
     id: 'project-3',
@@ -44,6 +50,8 @@ const projects: Project[] = [
     result: '13 секций · карта на 65 000 объектов',
     description:
       'Коммерческий лендинг под услугу интеграции фидов недвижимости. Живое демо в iframe: интерактивная карта 65 000+ объектов без регистрации. Тарифы 90 000 / 130 000 / 180 000 ₽. Блок «кому подходит / не подходит» фильтрует нецелевых до звонка.',
+    image: null,
+    imageNote: 'демо по запросу',
   },
   {
     id: 'project-4',
@@ -55,6 +63,8 @@ const projects: Project[] = [
     result: '65 000 объектов · автосинхронизация',
     description:
       'Парсер XML-фидов застройщиков с нормализацией полей. Автосинхронизация по расписанию: новые подтягиваются, проданные скрываются. Интерактивная карта с кластеризацией, не виснет на мобильных. AI-генерация описаний из данных фида.',
+    image: '/projects/avenue.webp',
+    imageNote: null,
   },
 ]
 
@@ -127,19 +137,32 @@ export default function Works() {
               <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.15fr_0.85fr] md:gap-12">
                 {/* картинка слева */}
                 <div
-                  className="flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden rounded-lg"
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-lg"
                   style={{ background: '#F5F5F5' }}
                 >
-                  {/* TODO: replace with real screenshot */}
-                  <span
-                    className="accent-serif"
-                    style={{ fontSize: 'clamp(1.5rem,3vw,2.5rem)', color: '#000000' }}
-                  >
-                    {p.domain}
-                  </span>
-                  <span className="small mt-2" style={{ color: '#6b6b6b' }}>
-                    скриншот — заглушка
-                  </span>
+                  {p.image ? (
+                    <picture>
+                      <source srcSet={p.image} type="image/webp" />
+                      <img
+                        src={p.image.replace('.webp', '.jpg')}
+                        alt={`${p.title} — ${p.domain}`}
+                        width={1200}
+                        height={640}
+                        loading="lazy"
+                        decoding="async"
+                        style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }}
+                      />
+                    </picture>
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-2">
+                      <span className="accent-serif" style={{ fontSize: 'clamp(1.5rem,3vw,2.5rem)', color: '#000000' }}>
+                        {p.domain}
+                      </span>
+                      <span className="small" style={{ color: '#6b6b6b' }}>
+                        {p.imageNote}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* текст справа */}
@@ -207,14 +230,22 @@ export default function Works() {
       <div className="bg-white pb-16 md:pb-24">
         <div className="container">
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                className="flex aspect-[4/3] items-center justify-center rounded-lg"
+            {projects.filter((p) => p.image).map((p) => (
+              <a
+                key={`mosaic-${p.id}`}
+                href={`#${p.id}`}
+                className="group relative aspect-[16/10] overflow-hidden rounded-lg"
                 style={{ background: '#F5F5F5' }}
               >
-                <span className="small" style={{ color: '#969696' }}>превью</span>
-              </div>
+                <img
+                  src={p.image as string}
+                  alt={p.title}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', transition: 'transform .5s ease' }}
+                  className="group-hover:scale-[1.04]"
+                />
+              </a>
             ))}
           </div>
         </div>
