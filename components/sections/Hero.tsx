@@ -13,6 +13,7 @@ export default function Hero() {
     >
       {/* ── Живой фон: плывущие пятна + плёнка ───────────────────── */}
       <div className="hero-aura" aria-hidden="true" />
+      <div className="hero-aura-2" aria-hidden="true" />
       <div className="hero-veil" aria-hidden="true" />
 
       {/* ── Вертикальные направляющие ───────────────────────────── */}
