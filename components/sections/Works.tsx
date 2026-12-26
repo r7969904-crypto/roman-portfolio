@@ -82,43 +82,55 @@ const projects: Project[] = [
 export default function Works() {
   return (
     <section id="works">
-      {/* ── 1. Тёмная шапка с гигантским заголовком ─────────────── */}
+      {/* ── 1. Градиентная шапка (как было) ─────────────────────── */}
       <div
-        className="relative flex w-full flex-col justify-center overflow-hidden bg-[#050505]"
-        style={{ minHeight: '72vh' }}
+        className="flex w-full flex-col justify-end"
+        style={{
+          minHeight: '100vh',
+          background:
+            'linear-gradient(180deg, #7A1C00 0%, #C73400 18%, #FF6B00 48%, #FFA76B 74%, #ffffff 96%, #ffffff 100%)',
+        }}
       >
-        <div className="container">
-          <div className="flex items-center justify-between pb-6">
-            <p className="num-label" style={{ color: 'rgba(255,255,255,0.55)' }}>
-              ИЗБРАННЫЕ РАБОТЫ
-            </p>
-            <p className="num-label" style={{ color: 'rgba(255,255,255,0.55)' }}>
-              (02)
-            </p>
-          </div>
+        <div style={{ width: '100%', overflow: 'hidden' }}>
+          <h2
+            style={{
+              display: 'block',
+              width: '100%',
+              textAlign: 'center',
+              fontSize: '9.2vw',
+              lineHeight: 0.82,
+              letterSpacing: '-0.055em',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              whiteSpace: 'nowrap',
+              color: '#000000',
+              margin: 0,
+            }}
+          >
+            ИЗБРАННЫЕ РАБОТЫ
+          </h2>
+        </div>
+      </div>
 
-          <div style={{ width: '100%', overflow: 'hidden' }}>
-            <h2
-              style={{
-                display: 'block',
-                width: '100%',
-                textAlign: 'center',
-                fontSize: '6.5vw',
-                lineHeight: 0.84,
-                letterSpacing: '-0.055em',
-                fontWeight: 600,
-                textTransform: 'uppercase',
-                whiteSpace: 'nowrap',
-                color: 'transparent',
-                WebkitTextStrokeWidth: '1.5px',
-                WebkitTextStrokeColor: 'rgba(255,255,255,0.9)',
-                paintOrder: 'stroke',
-                margin: 0,
-              }}
+      {/* ── 1b. Полоса имён проектов ────────────────────────────── */}
+      <div className="w-full bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-2 py-3 md:px-3">
+          {[
+            { label: 'МЕДИАПОРТАЛ', href: '#project-1' },
+            { label: 'КОНВЕРТЕР', href: '#project-2' },
+            { label: 'PROPTECH', href: '#project-3' },
+            { label: 'КАТАЛОГ', href: '#project-4' },
+            { label: 'АВТОПОСТИНГ', href: '#project-5' },
+          ].map((a) => (
+            <a
+              key={a.href}
+              href={a.href}
+              className="small uppercase tracking-wider transition-opacity hover:opacity-60"
+              style={{ color: '#000000' }}
             >
-              SELECTED WORK
-            </h2>
-          </div>
+              {a.label}
+            </a>
+          ))}
         </div>
       </div>
 
