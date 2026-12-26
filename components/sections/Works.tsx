@@ -103,7 +103,7 @@ export default function Works() {
                 display: 'block',
                 width: '100%',
                 textAlign: 'center',
-                fontSize: '9.3vw',
+                fontSize: '6.5vw',
                 lineHeight: 0.84,
                 letterSpacing: '-0.055em',
                 fontWeight: 600,
