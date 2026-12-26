@@ -72,7 +72,10 @@ export default function Hero() {
             fontWeight: 400,
             whiteSpace: 'nowrap',
             margin: 0,
-            color: '#ffffff',
+            color: 'transparent',
+            WebkitTextStrokeWidth: '1.5px',
+            WebkitTextStrokeColor: 'rgba(255,255,255,0.92)',
+            paintOrder: 'stroke',
           }}
         >
           ROMAN BRONSKIKH
