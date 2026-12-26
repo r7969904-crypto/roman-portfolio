@@ -11,9 +11,21 @@ export default function Hero() {
       className="relative flex min-h-screen flex-col bg-[#050505] text-white"
       style={{ overflow: 'hidden' }}
     >
-      {/* ── Живой фон: плывущие пятна + плёнка ───────────────────── */}
-      <div className="hero-aura" aria-hidden="true" />
-      <div className="hero-aura-2" aria-hidden="true" />
+      {/* ── Живой фон: видео-луп из 12 сцен (24 сек) ────────────── */}
+      <video
+        className="hero-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster="/hero-poster.jpg"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source src="/hero-loop.webm" type="video/webm" />
+        <source src="/hero-loop.mp4" type="video/mp4" />
+      </video>
       <div className="hero-veil" aria-hidden="true" />
 
       {/* ── Вертикальные направляющие ───────────────────────────── */}
