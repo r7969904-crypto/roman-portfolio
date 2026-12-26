@@ -1,16 +1,14 @@
-import Rule from '@/components/ui/Rule'
-
 type Project = {
   id: string
   index: string
   title: string
-  domain: string
-  url: string | null
-  category: string
-  result: string
-  description: string
-  image: string | null
-  imageNote: string | null
+  summary: string
+  image: string
+  liveSite: string
+  liveUrl: string | null
+  industry: string
+  published: string
+  deliverables: string[]
 }
 
 const projects: Project[] = [
@@ -18,61 +16,75 @@ const projects: Project[] = [
     id: 'project-1',
     index: '(01)',
     title: 'МЕДИАПОРТАЛ О НЕДВИЖИМОСТИ',
-    domain: 'moscowglade.ru',
-    url: 'https://moscowglade.ru/',
-    category: 'Сайты · Next.js',
-    result: '406 SEO-статей',
-    description:
-      'Медиапортал об элитной недвижимости Москвы с потоком контента без человека. WordPress + Yoast SEO, 8 рубрик под премиум-сегмент ЦАО. Контент-конвейер на n8n: сбор данных → AI-генерация → публикация по расписанию → автоперелинковка.',
+    summary:
+      'Портал об элитной недвижимости Москвы. 406 SEO-статей, которые публикуются без человека.',
     image: '/projects/glade.webp',
-    imageNote: null,
+    liveSite: 'MOSCOWGLADE.RU',
+    liveUrl: 'https://moscowglade.ru/',
+    industry: 'МЕДИА · WORDPRESS',
+    published: '2026',
+    deliverables: ['САЙТ', 'YOAST SEO', 'КОНТЕНТ-КОНВЕЙЕР'],
   },
   {
     id: 'project-2',
     index: '(02)',
     title: 'КОНВЕРТЕР ВАЛЮТ',
-    domain: 'rubyl.ru',
-    url: 'https://rubyl.ru/',
-    category: 'Programmatic SEO',
-    result: '42 660 страниц · Lighthouse 99',
-    description:
-      '42 660 канонических страниц из базы по шаблонам. 680 000+ алиасов через 308-редиректы на Redis. Sitemap вне билда, 6 шардов. Курсы ЦБ через n8n каждые 5–7 минут. Каталоги банкнот и монет: 194 страны.',
+    summary:
+      '42 660 канонических страниц из базы по шаблонам. Lighthouse 99/83, курсы ЦБ каждые 5 минут.',
     image: '/projects/rubyl.webp',
-    imageNote: null,
+    liveSite: 'RUBYL.RU',
+    liveUrl: 'https://rubyl.ru/',
+    industry: 'PROGRAMMATIC SEO',
+    published: '2026',
+    deliverables: ['NEXT.JS', '42 660 СТРАНИЦ', 'REDIS-РЕДИРЕКТЫ'],
   },
   {
     id: 'project-3',
     index: '(03)',
     title: 'PROPTECH-ЛЕНДИНГ',
-    domain: 'демо',
-    url: null,
-    category: 'Сайт-каталог',
-    result: '13 секций · карта на 65 000 объектов',
-    description:
-      'Коммерческий лендинг под услугу интеграции фидов недвижимости. Живое демо в iframe: интерактивная карта 65 000+ объектов без регистрации. Тарифы 90 000 / 130 000 / 180 000 ₽. Блок «кому подходит / не подходит» фильтрует нецелевых до звонка.',
+    summary:
+      'Продающий лендинг услуги интеграции фидов недвижимости с живым демо-каталогом.',
     image: '/projects/domflow.webp',
-    imageNote: null,
+    liveSite: 'DOM.FLOW',
+    liveUrl: null,
+    industry: 'САЙТ-КАТАЛОГ',
+    published: '2026',
+    deliverables: ['ЛЕНДИНГ', 'ЖИВОЕ ДЕМО', '13 СЕКЦИЙ'],
   },
   {
     id: 'project-4',
     index: '(04)',
     title: 'КАТАЛОГ НЕДВИЖИМОСТИ',
-    domain: 'moscowavenue.ru',
-    url: 'https://moscowavenue.ru/',
-    category: 'Сайты · Next.js',
-    result: '65 000 объектов · автосинхронизация',
-    description:
-      'Парсер XML-фидов застройщиков с нормализацией полей. Автосинхронизация по расписанию: новые подтягиваются, проданные скрываются. Интерактивная карта с кластеризацией, не виснет на мобильных. AI-генерация описаний из данных фида.',
+    summary:
+      'Парсинг XML-фидов застройщиков, автосинхронизация, карта на 65 000 объектов.',
     image: '/projects/avenue.webp',
-    imageNote: null,
+    liveSite: 'MOSCOWAVENUE.RU',
+    liveUrl: 'https://moscowavenue.ru/',
+    industry: 'САЙТ · NEXT.JS',
+    published: '2026',
+    deliverables: ['ПАРСЕР ФИДОВ', 'КАРТА', 'AI-ОПИСАНИЯ'],
+  },
+  {
+    id: 'project-5',
+    index: '(05)',
+    title: 'АВТОПОСТИНГ КОНТЕНТА',
+    summary:
+      'n8n-конвейер: RSS → AI-генерация → WordPress, Telegram и ВК. Работает без человека.',
+    image: '/projects/n8n.webp',
+    liveSite: 'N8N WORKFLOW',
+    liveUrl: null,
+    industry: 'АВТОМАТИЗАЦИЯ',
+    published: '2026',
+    deliverables: ['N8N', 'AI-ГЕНЕРАЦИЯ', 'WORDPRESS · TG · VK'],
   },
 ]
 
 const anchors = [
   { label: 'МЕДИАПОРТАЛ', href: '#project-1' },
-  { label: 'КОНВЕРТЕР ВАЛЮТ', href: '#project-2' },
+  { label: 'КОНВЕРТЕР', href: '#project-2' },
   { label: 'PROPTECH', href: '#project-3' },
-  { label: 'КАТАЛОГ НЕДВИЖИМОСТИ', href: '#project-4' },
+  { label: 'КАТАЛОГ', href: '#project-4' },
+  { label: 'АВТОПОСТИНГ', href: '#project-5' },
 ]
 
 export default function Works() {
@@ -108,7 +120,7 @@ export default function Works() {
         </div>
       </div>
 
-      {/* ── 2. Полоса имён проектов — чёрным на белом ───────────── */}
+      {/* ── 2. Полоса имён проектов ─────────────────────────────── */}
       <div className="w-full bg-white">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 px-2 py-3 md:px-3">
           {anchors.map((a) => (
@@ -124,7 +136,7 @@ export default function Works() {
         </div>
       </div>
 
-      {/* ── 3. Четыре блока проектов ───────────────────────────── */}
+      {/* ── 3. Проекты: картинка слева, метаданные справа ───────── */}
       <div className="bg-white">
         <div className="container">
           {projects.map((p) => (
@@ -132,122 +144,131 @@ export default function Works() {
               key={p.id}
               id={p.id}
               style={{ borderTop: '1px solid rgba(0,0,0,0.12)' }}
-              className="scroll-mt-24 py-10 md:py-16"
+              className="scroll-mt-24 py-8 md:py-12"
             >
-              <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.15fr_0.85fr] md:gap-12">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10">
                 {/* картинка слева */}
-                <div
-                  className="relative aspect-[16/10] w-full overflow-hidden rounded-lg"
-                  style={{ background: '#F5F5F5' }}
-                >
-                  {p.image ? (
-                    <picture>
-                      <source srcSet={p.image} type="image/webp" />
-                      <img
-                        src={p.image.replace('.webp', '.jpg')}
-                        alt={`${p.title} — ${p.domain}`}
-                        width={1200}
-                        height={640}
-                        loading="lazy"
-                        decoding="async"
-                        style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }}
-                      />
-                    </picture>
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-2">
-                      <span className="accent-serif" style={{ fontSize: 'clamp(1.5rem,3vw,2.5rem)', color: '#000000' }}>
-                        {p.domain}
-                      </span>
-                      <span className="small" style={{ color: '#6b6b6b' }}>
-                        {p.imageNote}
-                      </span>
-                    </div>
-                  )}
+                <div className="overflow-hidden" style={{ background: '#F5F5F5' }}>
+                  <picture>
+                    <source srcSet={p.image} type="image/webp" />
+                    <img
+                      src={p.image.replace('.webp', '.jpg')}
+                      alt={`${p.title} — ${p.liveSite}`}
+                      width={600}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ display: 'block', width: '100%', height: 'auto' }}
+                    />
+                  </picture>
                 </div>
 
-                {/* текст справа */}
-                <div className="flex flex-col gap-6">
+                {/* метаданные справа */}
+                <div className="flex flex-col">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex min-w-0 flex-1 items-start gap-3 pr-4">
-                      <span
-                        className="h-6 w-6 shrink-0 rounded-full"
-                        style={{ border: '1px solid rgba(0,0,0,0.2)', marginTop: '0.22em' }}
-                      />
-                      <h3 className="h3 uppercase" style={{ color: '#000000' }}>
-                        {p.title}
-                      </h3>
-                    </div>
-                    <span
-                      className="accent-serif shrink-0"
-                      style={{ fontSize: 'clamp(1.5rem,2.5vw,2rem)', color: '#6b6b6b' }}
+                    <h3
+                      className="uppercase"
+                      style={{
+                        color: '#000000',
+                        fontSize: 'clamp(1.15rem,1.5vw,1.6rem)',
+                        letterSpacing: '-0.02em',
+                        lineHeight: 1.1,
+                        margin: 0,
+                        fontWeight: 600,
+                      }}
                     >
+                      {p.title}
+                    </h3>
+                    <span className="num-label shrink-0" style={{ color: '#969696' }}>
                       {p.index}
                     </span>
                   </div>
 
-                  <p className="body" style={{ color: '#6b6b6b' }}>
-                    {p.description}
+                  <p
+                    className="mt-3 max-w-[46ch]"
+                    style={{ color: '#6b6b6b', fontSize: '0.9rem', lineHeight: 1.45 }}
+                  >
+                    {p.summary}
                   </p>
 
-                  <div className="grid grid-cols-3 gap-4">
-                    <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)', paddingTop: 12 }}>
-                      <div className="num-label" style={{ color: '#969696' }}>САЙТ</div>
-                      <div className="small mt-1" style={{ color: '#000000' }}>{p.domain}</div>
+                  <div className="mt-auto pt-8">
+                    <div className="grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-4">
+                      <div>
+                        <div className="num-label" style={{ color: '#B8B8B8' }}>
+                          САЙТ
+                        </div>
+                        {p.liveUrl ? (
+                          <a
+                            href={p.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="small mt-1 block underline-offset-4 hover:underline"
+                            style={{ color: '#000000' }}
+                          >
+                            {p.liveSite}
+                          </a>
+                        ) : (
+                          <span className="small mt-1 block" style={{ color: '#000000' }}>
+                            {p.liveSite}
+                          </span>
+                        )}
+                      </div>
+                      <div>
+                        <div className="num-label" style={{ color: '#B8B8B8' }}>
+                          НИША
+                        </div>
+                        <div className="small mt-1" style={{ color: '#000000' }}>
+                          {p.industry}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="num-label" style={{ color: '#B8B8B8' }}>
+                          ГОД
+                        </div>
+                        <div className="small mt-1" style={{ color: '#000000' }}>
+                          {p.published}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="num-label" style={{ color: '#B8B8B8' }}>
+                          ЧТО СДЕЛАНО
+                        </div>
+                        <div className="small mt-1" style={{ color: '#000000' }}>
+                          {p.deliverables.map((d) => (
+                            <span key={d} className="block">
+                              {d}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                    <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)', paddingTop: 12 }}>
-                      <div className="num-label" style={{ color: '#969696' }}>НИША</div>
-                      <div className="small mt-1" style={{ color: '#000000' }}>{p.category}</div>
-                    </div>
-                    <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)', paddingTop: 12 }}>
-                      <div className="num-label" style={{ color: '#969696' }}>РЕЗУЛЬТАТ</div>
-                      <div className="small mt-1" style={{ color: '#000000' }}>{p.result}</div>
+
+                    <div className="mt-6">
+                      {p.liveUrl ? (
+                        <a
+                          href={p.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="small uppercase tracking-wider underline-offset-4 hover:underline"
+                          style={{ color: '#000000' }}
+                        >
+                          СМОТРЕТЬ ПРОЕКТ →
+                        </a>
+                      ) : (
+                        <span
+                          className="small uppercase tracking-wider"
+                          style={{ color: '#B8B8B8' }}
+                        >
+                          ДЕМО ПО ЗАПРОСУ
+                        </span>
+                      )}
                     </div>
                   </div>
-
-                  {p.url ? (
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="small uppercase tracking-wider text-black underline-offset-4 hover:underline"
-                    >
-                      VIEW PROJECT →
-                    </a>
-                  ) : (
-                    <span className="small uppercase tracking-wider" style={{ color: '#b8b8b8' }}>
-                      СКОРО
-                    </span>
-                  )}
                 </div>
               </div>
             </article>
           ))}
           <div style={{ borderTop: '1px solid rgba(0,0,0,0.12)' }} />
-        </div>
-      </div>
-
-      {/* ── 4. Мозаика превью ──────────────────────────────────── */}
-      <div className="bg-white pb-16 md:pb-24">
-        <div className="container">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-            {projects.filter((p) => p.image).map((p) => (
-              <a
-                key={`mosaic-${p.id}`}
-                href={`#${p.id}`}
-                className="group relative aspect-[16/10] overflow-hidden rounded-lg"
-                style={{ background: '#F5F5F5' }}
-              >
-                <img
-                  src={p.image as string}
-                  alt={p.title}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', transition: 'transform .5s ease' }}
-                  className="group-hover:scale-[1.04]"
-                />
-              </a>
-            ))}
-          </div>
         </div>
       </div>
     </section>
