@@ -137,21 +137,36 @@ export default function Works() {
                 href={p.liveUrl ?? `#${p.id}`}
                 target={p.liveUrl ? '_blank' : undefined}
                 rel={p.liveUrl ? 'noopener noreferrer' : undefined}
-                className="block overflow-hidden"
-                style={{ background: '#F5F5F5' }}
+                className="dev-stage"
               >
-                <picture>
-                  <source srcSet={p.image} type="image/webp" />
-                  <img
-                    src={p.image.replace('.webp', '.jpg')}
-                    alt={`${p.title} — ${p.liveSite}`}
-                    width={600}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ display: 'block', width: '100%', height: 'auto' }}
-                  />
-                </picture>
+                {/* ноутбук */}
+                <div className="dev-laptop">
+                  <div className="dev-laptop-screen">
+                    <picture>
+                      <source srcSet={p.image} type="image/webp" />
+                      <img
+                        className="dev-screen-img"
+                        src={p.image.replace('.webp', '.jpg')}
+                        alt={`${p.title} — ${p.liveSite}`}
+                        width={600}
+                        height={600}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </div>
+                  <div className="dev-laptop-base" />
+                </div>
+
+                {/* планшет */}
+                <div className="dev-tablet">
+                  <img className="dev-screen-img" src={p.image} alt="" aria-hidden="true" loading="lazy" />
+                </div>
+
+                {/* телефон */}
+                <div className="dev-phone">
+                  <img className="dev-screen-img" src={p.image} alt="" aria-hidden="true" loading="lazy" />
+                </div>
               </a>
 
               {/* правая колонка с метаданными */}

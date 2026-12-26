@@ -218,3 +218,96 @@ a {
 .group:hover .project-media {
   border-color: rgba(255, 255, 255, 0.28);
 }
+
+/* ── Мокапы устройств для секции работ ── */
+.dev-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.4vw, 26px);
+  padding: clamp(18px, 3vw, 46px) clamp(12px, 2.4vw, 40px);
+  background: #EFEFEF;
+  overflow: hidden;
+}
+
+.dev-laptop {
+  flex: 0 1 62%;
+  max-width: 62%;
+}
+
+.dev-laptop-screen {
+  position: relative;
+  border: clamp(4px, 0.5vw, 8px) solid #111;
+  border-radius: 6px;
+  background: #111;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+.dev-laptop-base {
+  height: clamp(5px, 0.7vw, 10px);
+  background: linear-gradient(180deg, #d9d9d9 0%, #a8a8a8 100%);
+  border-radius: 0 0 8px 8px;
+  margin: 0 -4%;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.dev-tablet {
+  flex: 0 1 20%;
+  max-width: 20%;
+  border: clamp(4px, 0.5vw, 7px) solid #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+}
+
+.dev-phone {
+  flex: 0 1 12%;
+  max-width: 12%;
+  border: clamp(3px, 0.4vw, 6px) solid #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
+}
+
+.dev-screen-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.dev-laptop-screen .dev-screen-img {
+  aspect-ratio: 16 / 10;
+}
+
+.dev-tablet .dev-screen-img {
+  aspect-ratio: 3 / 4;
+}
+
+.dev-phone .dev-screen-img {
+  aspect-ratio: 9 / 19;
+}
+
+@media (max-width: 767px) {
+  .dev-stage {
+    gap: 6px;
+    padding: 14px 10px;
+  }
+  .dev-laptop {
+    flex-basis: 58%;
+    max-width: 58%;
+  }
+  .dev-tablet {
+    flex-basis: 24%;
+    max-width: 24%;
+  }
+  .dev-phone {
+    flex-basis: 15%;
+    max-width: 15%;
+  }
+}
