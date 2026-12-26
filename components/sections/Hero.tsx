@@ -11,26 +11,9 @@ export default function Hero() {
       className="relative flex min-h-screen flex-col bg-[#050505] text-white"
       style={{ overflow: 'hidden' }}
     >
-      {/* ── Градиент-волна ──────────────────────────────────────── */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden="true"
-        style={{
-          background:
-            'radial-gradient(92% 58% at 66% 96%, #FF6A00 0%, #E23C00 26%, #B01D00 48%, #6B0D00 68%, rgba(20,3,0,0.45) 84%, rgba(5,5,5,0) 100%)',
-          filter: 'blur(38px) saturate(1.15)',
-          transform: 'translateY(-4%)',
-        }}
-      />
-      {/* верхняя маска, чтобы волна не залезала на заголовок */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0"
-        aria-hidden="true"
-        style={{
-          height: '42%',
-          background: 'linear-gradient(180deg, #050505 0%, #050505 55%, rgba(5,5,5,0) 100%)',
-        }}
-      />
+      {/* ── Живой фон: плывущие пятна + плёнка ───────────────────── */}
+      <div className="hero-aura" aria-hidden="true" />
+      <div className="hero-veil" aria-hidden="true" />
 
       {/* ── Вертикальные направляющие ───────────────────────────── */}
       <div
